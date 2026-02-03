@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Heena ❤️</title>
+
+  <style>
+    body {
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      text-align: center;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 38px;
+      color: #b30059;
+      margin: 10px;
+      z-index: 2;
+    }
+
+    p {
+      font-size: 20px;
+      color: #4d004d;
+      max-width: 600px;
+      margin: 10px 20px 30px;
+      z-index: 2;
+    }
+
+    .buttons {
+      z-index: 2;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background-color: #ff3366;
+      color: white;
+    }
+
+    #no {
+      background-color: #cccccc;
+      position: relative;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 5s linear infinite;
+      opacity: 0.7;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-700px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Heena ❤️</h1>
+
+  <p>
+  From random talks to silent smiles,<br>
+  from small moments to feelings I didn’t expect,<br>
+  you slowly became the calm I look forward to 💕<br>
+  the one thought that makes ordinary days feel special.<br><br>
+  So today, I just want to ask you one thing…
+  </p>
+
+  <h1>Will you be my Valentine? 💖</h1>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClicked()">Yes 😍</button>
+    <button id="no" onmouseover="moveNo()">No 🙄</button>
+  </div>
+
+  <script>
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          flex-direction:column;
+          justify-content:center;
+          align-items:center;
+          background: linear-gradient(to right, #ff9a9e, #fad0c4);
+          font-family: Arial, sans-serif;
+          text-align:center;
+        ">
+          <h1 style="color:#b30059; font-size:42px;">
+            Yayyy Heenu ❤️
+          </h1>
+          <p style="font-size:22px; color:#4d004d; max-width:600px;">
+            You just made my heart smile in ways I can’t explain 💕<br><br>
+            Thank you for choosing me again and again.<br>
+            This Valentine’s Day is going to be special because of you 😘
+          </p>
+          <p style="font-size:18px; margin-top:20px;">
+            💖I Love You Dr Heena💖:R
+          </p>
+        </div>
+      `;
+    }
+
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+      noBtn.style.position = "absolute";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.bottom = "0px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+    }, 500);
+  </script>
+
+</body>
+</html>
+
